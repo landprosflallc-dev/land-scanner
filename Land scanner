@@ -1,0 +1,45 @@
+from supabase import create_client
+
+url = "TU_SUPABASE_URL"
+key = "TU_SUPABASE_KEY"
+
+supabase = create_client(url, key)
+
+def score_property(price, market_value, flood, wetlands, legal):
+
+    score = 0
+
+    if price / market_value < 0.5:
+        score += 25
+    elif price / market_value < 0.7:
+        score += 15
+    else:
+        score += 5
+
+    if flood == "X":
+        score += 15
+    elif flood == "AE":
+        score += 5
+
+    if wetlands == "No":
+        score += 10
+    elif wetlands == "Unknown":
+        score += 5
+
+    if legal == "Low":
+        score += 15
+    elif legal == "Medium":
+        score += 8
+
+    return score
+
+
+def decision(score):
+    if score >= 80:
+        return "BUY"
+    elif score >= 65:
+        return "CONDITIONAL"
+    elif score >= 50:
+        return "SPECULATIVE"
+    else:
+        return "PASS"
